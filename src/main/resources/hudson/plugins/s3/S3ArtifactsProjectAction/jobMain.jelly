@@ -1,7 +1,9 @@
 <?jelly escape-by-default='true'?>
 <j:jelly xmlns:j="jelly:core" xmlns:st="jelly:stapler" xmlns:d="jelly:define" xmlns:l="/lib/layout" xmlns:t="/lib/hudson" xmlns:f="/lib/form">
 
-  <j:set var="latestDeployedArtifacts" value="${it.latestDeployedArtifacts}"/>
+  <!-- the new job page leaves the deployed artifacts to the build, like the artifacts archived by Jenkins -->
+  <l:userExperimentalFlag var="newJobPage" flagClassName="jenkins.model.experimentalflags.NewJobPageUserExperimentalFlag"/>
+  <j:set var="latestDeployedArtifacts" value="${newJobPage ? null : it.latestDeployedArtifacts}"/>
   <j:if test="${latestDeployedArtifacts != null}">
       <table style="margin-top: 1em; margin-left:1em;">
         <t:summary icon="package.png">
