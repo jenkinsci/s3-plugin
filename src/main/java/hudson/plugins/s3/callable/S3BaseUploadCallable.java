@@ -15,6 +15,7 @@ import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 import java.util.Map;
 import java.util.function.Consumer;
 
@@ -71,7 +72,8 @@ public abstract class S3BaseUploadCallable extends S3Callable<String> {
                     break;
                 case "expires":
                     try {
-                        final Date expires = new SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss z").parse(entry.getValue());
+                        // HTTP dates use English day and month names whatever the default locale is
+                        final Date expires = new SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss z", Locale.US).parse(entry.getValue());
                         metadata.andThen(b1 -> b1.expires(expires.toInstant()));
                     } catch (ParseException e) {
                         metadata.putMetadata(entry.getKey(), entry.getValue());
